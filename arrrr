@@ -1,0 +1,50 @@
+-- Final success popup
+local popup = Instance.new("Frame", screenGui)
+popup.Size = UDim2.new(0, 280, 0, 50)
+popup.Position = UDim2.new(0.5, -140, 1, -80)
+popup.AnchorPoint = Vector2.new(0.5, 0)
+popup.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+popup.BackgroundTransparency = 0.1
+popup.BorderSizePixel = 0
+popup.ClipsDescendants = true
+popup.Visible = true
+
+local uiCorner = Instance.new("UICorner", popup)
+uiCorner.CornerRadius = UDim.new(0, 12)
+
+local successText = Instance.new("TextLabel", popup)
+successText.Size = UDim2.new(1, -20, 1, 0)
+successText.Position = UDim2.new(0, 10, 0, 0)
+successText.BackgroundTransparency = 1
+successText.Text = 'âœ… Successfully Hatched "'..pet..'" from "'..egg..'"'
+successText.TextColor3 = Color3.fromRGB(0, 170, 0)
+successText.Font = Enum.Font.GothamBold
+successText.TextSize = 16
+successText.TextWrapped = true
+
+-- Tween in (slide up + fade in)
+popup.Position = UDim2.new(0.5, -140, 1, 20)
+popup.BackgroundTransparency = 1
+successText.TextTransparency = 1
+
+local tweenIn = TweenService:Create(popup, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+    Position = UDim2.new(0.5, -140, 1, -80),
+    BackgroundTransparency = 0.1
+})
+local textIn = TweenService:Create(successText, TweenInfo.new(0.5), {TextTransparency = 0})
+tweenIn:Play()
+textIn:Play()
+
+-- Stay 3s then fade out
+task.delay(3, function()
+    local tweenOut = TweenService:Create(popup, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+        Position = UDim2.new(0.5, -140, 1, 20),
+        BackgroundTransparency = 1
+    })
+    local textOut = TweenService:Create(successText, TweenInfo.new(0.5), {TextTransparency = 1})
+    tweenOut:Play()
+    textOut:Play()
+    tweenOut.Completed:Connect(function()
+        popup:Destroy()
+    end)
+end)
